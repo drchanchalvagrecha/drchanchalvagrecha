@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clinic Feedback | Dr. Chanchal Vagrecha's Dental Health Clinic</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf5ff, #f8fbff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .clinic-logo {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #2475df;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .rating {
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .stars span {
+            font-size: 42px;
+            color: #d5d5d5;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .stars span.active {
+            color: #ffb400;
+        }
+
+        .stars span:hover {
+            transform: scale(1.1);
+        }
+
+        #rating-text {
+            color: #777;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        textarea:focus {
+            border-color: #2475df;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .google-btn {
+            background: #f2f2f2;
+            color: #222;
+        }
+
+        .google-btn:hover {
+            background: #e5e5e5;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebe5d;
+        }
+
+        .result {
+            margin-top: 25px;
+        }
+
+        .result p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            color: #999;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .stars {
+                gap: 7px;
+            }
+
+            .stars span {
+                font-size: 37px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img
+            src="clinic-logo.png"
+            alt="Dr. Chanchal Vagrecha's Dental Health Clinic"
+            class="clinic-logo"
+        >
+
+        <h1>YOUR SMILE MATTERS</h1>
+
+        <h2>How was your experience?</h2>
+
+        <p class="intro">
+            Thank you for visiting us! We'd love to hear your feedback.
+        </p>
+
+        <div class="rating">
+
+            <div class="stars">
+                <span data-rating="1">★</span>
+                <span data-rating="2">★</span>
+                <span data-rating="3">★</span>
+                <span data-rating="4">★</span>
+                <span data-rating="5">★</span>
+            </div>
+
+            <p id="rating-text">Select your rating</p>
+
+        </div>
+
+        <textarea
+            id="feedback"
+            placeholder="Tell us about your experience (optional)..."
+        ></textarea>
+
+        <div id="result" class="result hidden">
+
+            <h2 id="result-heading">Thank you!</h2>
+
+            <p id="result-message"></p>
+
+            <a
+                id="google-btn"
+                class="action-btn google-btn hidden"
+                href="https://search.google.com/local/writereview?placeid=ChIJndEvy5_I5zsRh8FfCoVTA8o"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ⭐ Review Us on Google
+            </a>
+
+            <a
+                id="whatsapp-btn"
+                class="action-btn whatsapp-btn hidden"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                💬 Share Feedback on WhatsApp
+            </a>
+
+        </div>
+
+        <p class="footer">
+            Dr. Chanchal Vagrecha's Dental Health Clinic
+        </p>
+
+    </div>
+
+    <script>
+        const GOOGLE_REVIEW_URL =
+            "https://search.google.com/local/writereview?placeid=ChIJndEvy5_I5zsRh8FfCoVTA8o";
+
+        const CLINIC_WHATSAPP = "917400484507";
+
+        let selectedRating = 0;
+
+        const stars = document.querySelectorAll(".stars span");
+        const ratingText = document.getElementById("rating-text");
+        const feedbackInput = document.getElementById("feedback");
+        const result = document.getElementById("result");
+        const googleBtn = document.getElementById("google-btn");
+        const whatsappBtn = document.getElementById("whatsapp-btn");
+        const heading = document.getElementById("result-heading");
+        const message = document.getElementById("result-message");
+
+        const ratingLabels = [
+            "Poor",
+            "Fair",
+            "Good",
+            "Very Good",
+            "Excellent"
+        ];
+
+        googleBtn.href = GOOGLE_REVIEW_URL;
+
+        function updateWhatsappLink() {
+
+            if (selectedRating === 0) return;
+
+            const feedback = feedbackInput.value.trim();
+
+            const whatsappMessage =
+                `Hello, I visited Dr. Chanchal Vagrecha's Dental Health Clinic.
+
+My rating: ${selectedRating}/5 (${ratingLabels[selectedRating - 1]})
+
+My feedback: ${feedback || "No additional comments."}`;
+
+            whatsappBtn.href =
+                `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`;
+        }
+
+        feedbackInput.addEventListener("input", updateWhatsappLink);
+
+        stars.forEach((star) => {
+
+            star.addEventListener("click", () => {
+
+                selectedRating = Number(star.dataset.rating);
+
+                stars.forEach((s) => {
+                    s.classList.toggle(
+                        "active",
+                        Number(s.dataset.rating) <= selectedRating
+                    );
+                });
+
+                ratingText.textContent =
+                    ratingLabels[selectedRating - 1];
+
+                result.classList.remove("hidden");
+
+                googleBtn.classList.add("hidden");
+                whatsappBtn.classList.add("hidden");
+
+                if (selectedRating >= 4) {
+
+                    heading.textContent =
+                        "We're glad you had a good experience!";
+
+                    message.textContent =
+                        "Thank you for choosing us! Please share your experience on Google.";
+
+                    googleBtn.classList.remove("hidden");
+
+                } else {
+
+                    heading.textContent =
+                        "Thank you for your honest feedback.";
+
+                    message.textContent =
+                        "We're sorry your experience wasn't perfect. Please tell us how we can improve.";
+
+                    updateWhatsappLink();
+
+                    whatsappBtn.classList.remove("hidden");
+                }
+
+                result.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
